@@ -9,21 +9,30 @@ recomps; everything about that methodology can be removed
 
 USER 2026-09-04: native/dynarec hybrid projects are needed
 
-## G001 — Every port is a native/dynarec hybrid
+USER 2026-09-04: doing what DuckStation does is allowed
 
-The product executes native overrides where they exist and dynamically
-translates every remaining guest instruction on demand from the user's original
-binary. An interpreter may exist only in a separately built test target,
-including diagnostic tests. It must not be linked into, selectable by, or
-entered from a gameplay build.
+USER 2026-09-04: this applies to every project, not only PSX
+
+USER 2026-09-04: weaker consoles such as NES, GBA and Amiga can use an interpreter
+
+## G001 — Every port has one runtime-executed native hybrid
+
+The product executes native overrides where they exist and consumes the user's
+original binary at runtime. PSX, x86, GameCube, and Xbox 360 default to dynamic
+translation; their interpreter may run only as a reason-coded, measured fallback
+after the JIT refuses a block. NES, GBA, and Amiga may use a maintained
+interpreter as the shipping CPU when representative gameplay meets each host's
+correctness and performance budget.
 
 Success conditions:
 
 - No build, install, provisioning, or release path emits guest code as source,
   object files, or a precompiled title substrate.
-- Every non-native guest entry in a gameplay build executes through a
-  dynarec/JIT. Product-link and selector checks prove that no interpreter is
-  present, rather than merely observing zero fallbacks in one run.
+- Every dynarec-class product offers ordinary cold blocks to the JIT first and
+  reports translated and fallback blocks/instructions with denominators. A
+  fallback-dominated run or zero translated blocks is not dynarec evidence.
+- Every low-power interpreter-class product proves representative interactive
+  gameplay on each released host; boot, menus, logos, or video are insufficient.
 - Native overrides are selected by runtime guest identity and address, can be
   disabled for A/B diagnosis, and can call the original guest body through the
   dynarec without recursion.
@@ -77,12 +86,12 @@ Success conditions:
 Contributing state items: every title capability in S011–S012, S021–S032,
 S041–S042, S051, S071, and S081.
 
-## G004 — Every declared host has a real dynarec backend
+## G004 — Every declared dynarec host has a real backend
 
 USER 2026-09-04: make arm64 work too, for Apple silicon Macs and Android
 
 Host support is a verified backend property, not an assumption and not an
-interpreter escape hatch.
+interpreter escape hatch for a dynarec-class platform.
 
 Success conditions:
 
@@ -92,8 +101,8 @@ Success conditions:
   separately qualified host targets; success on one does not imply the other.
 - Executable-memory publication, instruction-cache coherence, block
   invalidation, and ABI transitions are exercised on each supported host class.
-- A missing backend is reported as a missing capability; the project does not
-  silently degrade to interpretation.
+- A missing backend is reported as a missing capability; bounded fallback may
+  cover individual refused blocks but never replace the backend or qualify it.
 - Runtime-populated caches are disposable user data, bound to the exact guest,
   core, host, and configuration, and never required by a fresh install.
 
