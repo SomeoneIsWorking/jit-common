@@ -28,7 +28,7 @@ diagnostic needs). The web target is not a separate emulator path; it must share
 the same representative-coverage and runtime metrics model as desktop/Android and
 record a blocker if parity is not yet reachable.
 
-“No static recompilation” means no offline, build-time, install-time, or
+The ban on static recompilation means no offline, build-time, install-time, or
 provisioning-time emission of guest code as C/C++, object code, or a precompiled
 title substrate. Runtime JIT code generation is the required mechanism, not the
 forbidden one. A runtime-populated persistent cache is optional disposable user

@@ -4,16 +4,11 @@ This document owns the epic-level intent of the portfolio migration. The
 architecture and ordering live in `docs/migration.md`; factual progress lives in
 `docs/project-state.md`; atomic work lives in `docs/issues/`.
 
-USER 2026-09-04: no more code-generation static
-recomps; everything about that methodology can be removed
-
-USER 2026-09-04: native/dynarec hybrid projects are needed
-
-USER 2026-09-04: doing what DuckStation does is allowed
-
-USER 2026-09-04: this applies to every project, not only PSX
-
-USER 2026-09-04: weaker consoles such as NES, GBA and Amiga can use an interpreter
+The user decided on 2026-09-04 that no project uses code-generation static
+recompilation any more, and that everything about that methodology is removed.
+Every project, not only PSX, becomes a native/dynarec hybrid, and the
+DuckStation approach (runtime dynamic recompilation) is allowed. Weaker consoles
+(NES, GBA, Amiga) may use an interpreter.
 
 ## G001 — Every port has one runtime-executed native hybrid
 
@@ -88,7 +83,8 @@ S041–S042, S071, and S081.
 
 ## G004 — Every declared dynarec host has a real backend
 
-USER 2026-09-04: make arm64 work too, for Apple silicon Macs and Android
+The user asked on 2026-09-04 for arm64 to work too, on both arm64 Macs and
+Android.
 
 Host support is a verified backend property, not an assumption and not an
 interpreter escape hatch for a dynarec-class platform.
