@@ -338,8 +338,8 @@ of `x360port` for reusable UE3 Xbox platform contracts. It owns versioned UE3
 ABI descriptions, RHI semantic operations, and object/resource/thread/frame
 lifetime interfaces, while all exact Gears addresses, shader hashes, pass
 rosters, navigation, save policy, gameplay, and application composition remain
-in `GearsUE3`. Epic's Unreal Engine 3 source is not used, not even to
-read.
+in `GearsUE3`. Epic's Unreal Engine 3 code never reaches a public
+repository.
 
 ### S050 — gcnport executor
 
