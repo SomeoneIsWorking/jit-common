@@ -176,8 +176,8 @@ Success conditions:
   conformance, and application composition.
 - MUA consumes `x360port` and `shared/alchemy`; it does not depend on
   `x360ue3` or `GearsUE3` because MUA is an Alchemy title, not a UE3 title.
-- The existing `shared/ue3` checkout is reference material only. No gameplay
-  product builds, links, packages, or copies it, and `x360ue3` remains an
+- Epic's Unreal Engine 3 source is not used: nobody reads it for this work, and
+  no product builds, links, packages, or copies it. `x360ue3` remains an
   independently authored clean-code framework.
 
 Contributing state items: S040–S045.

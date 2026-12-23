@@ -198,8 +198,8 @@ owns reusable, versioned UE3 ABI descriptions, UE3 RHI semantic operations,
 and object/resource/thread/frame lifetime contracts over public `x360port`
 interfaces. It does not own exact title addresses, shader hashes, pass rosters,
 navigation, save policy, gameplay rules, or application composition; those stay
-in `GearsUE3`. The existing local `shared/ue3` checkout is reference material,
-not a source, build, runtime, or distribution dependency.
+in `GearsUE3`. Epic's Unreal Engine 3 source is not used: it is not read, and
+nothing is taken from it.
 
 MUA is an Alchemy title, not a UE3 title. Its dependency is
 `MUA -> x360port -> Xenia`, plus `MUA -> shared/alchemy` for native engine
