@@ -21,8 +21,9 @@ correctness and performance budget.
 
 Success conditions:
 
-- No build, install, provisioning, or release path emits guest code as source,
-  object files, or a precompiled title substrate.
+- No path emits guest code as source, and no build, package or release holds
+  translated guest code. Preparing it on the player's device is allowed
+  (`migration.md`).
 - Every dynarec-class product offers ordinary cold blocks to the JIT first and
   reports translated and fallback blocks/instructions with denominators. A
   fallback-dominated run or zero translated blocks is not dynarec evidence.
@@ -112,7 +113,7 @@ legacy section, or compatibility path.
 Success conditions:
 
 - Global skills and instructions describe native/dynarec hybrids and explicitly
-  reject offline guest translation.
+  reject generated C and shipped translations.
 - Every affected project's goals, state, codemap, plan, launcher documentation,
   and tests use the dynamic ownership model.
 - Historical evidence is retained only when it states a still-useful binary or

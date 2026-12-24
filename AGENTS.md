@@ -3,8 +3,8 @@
 Shared JIT infrastructure for the port frameworks. This repo also owns the
 cross-project migration to runtime guest execution: `docs/migration.md` is the
 whole architecture and migration plan, `docs/project-state.md` the state ledger
-and current focus. Execution policy (JIT default, bounded fallback, no offline
-translation): the `dynarec-port` and `dynarec-runtime` skills.
+and current focus. Execution policy (JIT default, bounded fallback, no generated C
+or shipped translation): the `dynarec-port` and `dynarec-runtime` skills.
 
 ## Boundaries
 
@@ -18,7 +18,7 @@ translation): the `dynarec-port` and `dynarec-runtime` skills.
   plain OS primitives (`memfd_create`, `mmap`, `mprotect`, cache-flush
   intrinsics) only. Android build/device mechanics belong in
   `shared/android-port`; Lucent supplies only optional helper APIs.
-- **Runtime JIT code generation is allowed.** Say "offline/static guest
+- **Runtime JIT code generation is allowed.** Say "static guest
   translation" for the removed design; a dynarec is also a recompiler and a JIT
   necessarily generates host code, so banning those words would describe the
   target architecture incorrectly.

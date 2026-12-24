@@ -28,11 +28,12 @@ diagnostic needs). The web target is not a separate emulator path; it must share
 the same representative-coverage and runtime metrics model as desktop/Android and
 record a blocker if parity is not yet reachable.
 
-The ban on static recompilation means no offline, build-time, install-time, or
-provisioning-time emission of guest code as C/C++, object code, or a precompiled
-title substrate. Runtime JIT code generation is the required mechanism, not the
-forbidden one. A runtime-populated persistent cache is optional disposable user
-data and may never be a fresh-install prerequisite.
+The ban on static recompilation means no emission of guest code as C/C++ anywhere,
+and nothing translated in a build, a package or a release. The port's own recompiler
+is the required mechanism, during play and ahead of it: a preparation phase on the
+player's device may translate the code on a shipped list of addresses and keep the
+result (the user, 2026-12-24; rules in the `dynarec-port` skill). What it keeps is
+disposable user data, and the port plays without it.
 
 ## Non-negotiable runtime boundaries
 
